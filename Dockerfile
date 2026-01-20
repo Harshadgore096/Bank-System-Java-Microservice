@@ -1,12 +1,12 @@
 
 #Strat wuit the base image containing the Java runtime
-FROM openjdk:17-jdk-slim
+FROM amazoncorretto:17-alpine-jdk
 
-MAINTAINER eazybank.com
+LABEL maintainer="eazybank.com"
 
 #Add the application's jar to Image
 COPY target/accounts-0.0.1-SNAPSHOT.jar accounts-0.0.1-SNAPSHOT.jar
 
 #execute the application
-ENTRYPOINT["java","-jar","accounts-0.0.1-SNAPSHOT.jar"]
+ENTRYPOINT ["java","-jar","accounts-0.0.1-SNAPSHOT.jar"]
 
